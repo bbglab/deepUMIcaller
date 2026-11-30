@@ -81,12 +81,12 @@ workflow DUPLEX_METRICS {
         keepHeader: true
     )
 
-    // OPTIMALSEQUENCING(
-    //     family_metrics_all_metrics_data,
-    //     family_metrics_all_curve_data,
-    //     family_metrics_ontarget_metrics_data,
-    //     family_metrics_ontarget_curve_data
-    // )
+    OPTIMALSEQUENCING(
+        family_metrics_all_metrics_data,
+        family_metrics_all_curve_data,
+        family_metrics_ontarget_metrics_data,
+        family_metrics_ontarget_curve_data
+    )
 
     emit:
     all_metrics         = family_metrics_all_metrics_data

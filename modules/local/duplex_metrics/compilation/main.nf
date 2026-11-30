@@ -5,17 +5,17 @@ process COMPUTE_OPTIMAL_SEQUENCING {
     container "docker.io/bbglab/deepcsa-core:0.0.1-alpha"
 
     input:
-    path(duplex_metrics_all), stageAs: "duplex_metrics_all.tsv"
-    path(curve_data_all), stageAs: "curve_data_all.tsv"
-    path(duplex_metrics_on_target), stageAs: "duplex_metrics_on_target.tsv"
-    path(curve_data_on_target), stageAs: "curve_data_on_target.tsv"
+    path(duplex_metrics_all)        , stageAs: "duplex_metrics_all.tsv"
+    path(curve_data_all)            , stageAs: "curve_data_all.tsv"
+    path(duplex_metrics_on_target)  , stageAs: "duplex_metrics_on_target.tsv"
+    path(curve_data_on_target)      , stageAs: "curve_data_on_target.tsv"
 
 
     output:
-    path("*.pdf")              , optional: true ,  emit: pdf
-    path("*.sample_data.tsv")  , optional: true ,  emit: sample_data
-    path("*.family_curve.tsv") , optional: true ,  emit: curve_data
-    path  "versions.yml"                        , topic: versions
+    path("*.pdf")                        , optional: true ,  emit: pdf
+    path("curves_summary.tsv")           , optional: true ,  emit: curve_data
+    path("*.optimal_sequencing.tsv")     , optional: true ,  emit: optimal_sequencing
+    path  "versions.yml"                                  , topic: versions
 
     script:
     """
@@ -35,6 +35,8 @@ process COMPUTE_OPTIMAL_SEQUENCING {
     stub:
     """
     touch compiled_stats.tsv
+    touch curves_summary.tsv
+    touch compiled_stats.optimal_sequencing.tsv
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":

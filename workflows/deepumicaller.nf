@@ -104,9 +104,6 @@ include { FGUMI_CALLDUPLEXCONSENSUSREADS    as CALLCONSENSUSREADS           } fr
 // Postprocessing of the BAM and the VCF
 include { POSTPROCESS_MUTATIONS             as POSTPROCESSMUTATIONS         } from '../subworkflows/local/postprocess_mutations/main'
 
-// Annotation
-include { VCF_ANNOTATE_ALL                  as VCFANNOTATE                  } from '../subworkflows/local/vcf_annotate_all/main'
-
 // Versions and reports
 include { MULTIQC                                                           } from '../modules/nf-core/multiqc/main'
 include { MULTIQC                           as MULTIQCDUPLEX                } from '../modules/nf-core/multiqc/main'
@@ -550,11 +547,6 @@ workflow DEEPUMICALLER {
                         BAM_CALL_VARDICT_PARALLEL.out.vcf,
                         CREATEBED.out.bed,
                         ch_ref_fasta)
-
-        if (params.annotate_mutations){
-            VCFANNOTATE(BAM_CALL_VARDICT_PARALLEL.out.vcf,
-                            ch_ref_fasta)
-        }
 
         POSTPROCESSMUTATIONS.out.somatic_vcf.map{it -> it[1]}.set { mutation_files_duplex }
         SIGPROFPLOT(mutation_files_duplex.collect())

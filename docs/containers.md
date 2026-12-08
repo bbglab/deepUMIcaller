@@ -25,9 +25,9 @@ a container from the conda dependencies listed in the module (`conda`
 directive) and hosts it on `community.wave.seqera.io`.
 
 | Container | Used by | Conda spec | Build page |
-|---|---|---|---|
-| `community.wave.seqera.io/library/bwa-mem3_fgumi:994f8e61f03990f1` | `ALIGN_BAM` (`modules/local/align_bam/main.nf`) | `bioconda::fgumi=0.7.0 bioconda::bwa-mem3=0.14.0` | https://wave.seqera.io/view/builds/bd-994f8e61f03990f1_1 |
-| `community.wave.seqera.io/library/fgumi_samtools:0b67f288c26fc2c0` | `retag` | `bioconda::fgumi=0.8.0 bioconda::samtools=1.24` | https://wave.seqera.io/view/builds/bd-0b67f288c26fc2c0_1 |
+| --- | --- | --- | --- |
+| `community.wave.seqera.io/library/bwa-mem3_fgumi:994f8e61f03990f1` | `ALIGN_BAM` (`modules/local/align_bam/main.nf`) | `bioconda::fgumi=0.7.0 bioconda::bwa-mem3=0.14.0` | <https://wave.seqera.io/view/builds/bd-994f8e61f03990f1_1> |
+| `community.wave.seqera.io/library/fgumi_samtools:0b67f288c26fc2c0` | `retag` | `bioconda::fgumi=0.8.0 bioconda::samtools=1.24` | <https://wave.seqera.io/view/builds/bd-0b67f288c26fc2c0_1> |
 
 ### BBGLab Docker Hub containers (`docker.io/bbglab/...`)
 
@@ -37,7 +37,7 @@ repository and images are published on
 [Docker Hub `bbglab`](https://hub.docker.com/u/bbglab).
 
 | Container | Used by | Origin / recipe |
-|---|---|---|
+| --- | --- | --- |
 | `docker.io/bbglab/deepcsa-core:0.0.1-alpha` | `FAMILYSIZEMETRICS` (`modules/local/familymetrics`), `UMICOLLISIONS` (`modules/local/umicollisions`), `PATCH_DEPTH` (`modules/local/patchdepth`), `SUMMARIZE_MUTS_PER_POS` (`modules/local/mutsperpos/summarize`) | Recipe [`deepcsa_core/`](https://github.com/bbglab/containers-recipes/tree/main/deepcsa_core) in `bbglab/containers-recipes`. Built from `mambaorg/micromamba:2.0.5-debian12-slim` with an explicit conda environment (`deepcsa.txt`) plus `requirements.txt` (includes `pysam==0.23.0`, `pandas`, `matplotlib`, `seaborn`, ...), and pre-downloaded `bgdata` genome references (hg38, mm39). See its [README](https://github.com/bbglab/containers-recipes/blob/main/deepcsa_core/README.md) for the rebuild workflow. |
 | `docker.io/bbglab/pysam-0.23.3:latest` | `ASMINUSXS` (`modules/local/filter_reads/asminusxs`), `FILTER_N_RICH` (`modules/local/filter/nrich`) | No dedicated recipe found in `bbglab/containers-recipes`. The closest recipe is [`mutsperpos/Dockerfile`](https://github.com/bbglab/containers-recipes/tree/main/mutsperpos) (Ubuntu 22.04 + `pysam==0.23.3` + numpy/pandas/matplotlib), which may be the same or a sibling build. **Origin to confirm.** |
 
@@ -46,7 +46,7 @@ repository and images are published on
 Built and pushed by the pipeline maintainer to a personal Docker Hub account.
 
 | Container | Used by | Origin / recipe |
-|---|---|---|
+| --- | --- | --- |
 | `docker.io/ferriolcalvet/pysam` | `MUTS_PER_POS` (`modules/local/mutsperpos/compute`) | Likely built from the [`mutsperpos/Dockerfile`](https://github.com/bbglab/containers-recipes/tree/main/mutsperpos) recipe in `bbglab/containers-recipes` (Ubuntu 22.04, `pysam==0.23.3`, numpy, pandas, matplotlib), but the image is hosted under the personal account and the exact build is not traceable. **Origin to confirm.** |
 | `docker.io/ferriolcalvet/sigprofilermatrixgenerator:1.3.5` | `SIGPROFILER_MATRIXGENERATOR` (`modules/local/sigprofiler/matrixgenerator`) | Closest recipe: [`sigprofiler_matrix/Dockerfile`](https://github.com/bbglab/containers-recipes/tree/main/sigprofiler_matrix) in `bbglab/containers-recipes` (`python:3.9.16-slim-bullseye` + `SigProfilerMatrixGenerator` + `click`, with GRCh37/GRCh38/mm39/mm10 genomes pre-installed). The pinned `1.3.5` personal build is not documented in the recipes repo. **Origin to confirm.** |
 | `docker.io/ferriolcalvet/fgumi:v-retag` | `FGUMI_RETAGFROMCRAM` (`modules/local/fgumi/retag`) | No recipe found in `bbglab/containers-recipes` (no `fgumi` recipe exists there). Presumably a custom image bundling `fgumi` + `samtools=1.24` (matching the module's `conda "bioconda::fgumi bioconda::samtools=1.24"`). **Origin to confirm.** |
@@ -59,7 +59,7 @@ These are applied to every process carrying the corresponding `label`, which
 overrides any `container` directive in the module itself.
 
 | Label | Container | Used by |
-|---|---|---|
+| --- | --- | --- |
 | `fgumi_tools` | `quay.io/biocontainers/fgumi:0.9.0--h54198d6_0` | `FGUMI_CLIPBAM`, `FGUMI_COLLECTDUPLEXSEQMETRICS`, `FGUMI_CORRECTUMIS`, `FGUMI_FASTQTOBAM`, `FGUMI_FILTERCONSENSUSREADS`, `FGUMI_RETAGFROMCRAM`*, `FGUMI_SORT` (all `modules/local/fgumi/*`), `FGUMI_GROUPREADSBYUMI`, `FGUMI_CALLDUPLEXCONSENSUSREADS` (`modules/nf-core/fgumi/*`) |
 | `samtools_module` | `https://depot.galaxyproject.org/singularity/samtools:1.17--h00cdaf9_0` | **None currently** — no process in the codebase carries the `samtools_module` label. This override is dead configuration and can be removed or re-purposed. |
 
@@ -82,7 +82,7 @@ Docker Hub `biocontainers/...`) with pre-built Singularity mirrors at
 require no custom build; the version tags map 1:1 to bioconda package builds.
 
 | Container (Docker / Singularity) | Used by | Module |
-|---|---|---|
+| --- | --- | --- |
 | `biocontainers/python:3.8.3` / `depot.galaxyproject.org/singularity/python:3.8.3` | `SAMPLESHEET_CHECK` | `modules/local/samplesheet_check.nf` |
 | `biocontainers/bedtools:2.31.0--hf5e1c6e_2` / `.../bedtools:2.31.0--hf5e1c6e_2` | `BEDTOOLS_MERGE`, `CREATEBED` | `modules/local/bedtools/merge`, `modules/local/createbed` |
 | `biocontainers/bedtools:2.31.1--hf5e1c6e_0` / `.../bedtools:2.31.1--hf5e1c6e_0` | `BEDTOOLS_COVERAGE` | `modules/nf-core/bedtools/coverage` |
@@ -100,7 +100,6 @@ require no custom build; the version tags map 1:1 to bioconda package builds.
 | `biocontainers/picard:3.3.0--hdfd78af_0` / `.../picard:3.3.0--hdfd78af_0` | `PICARD_MERGESAMFILES` | `modules/nf-core/picard/mergesamfiles` |
 | `biocontainers/qualimap:2.2.2d--1` / `.../qualimap:2.2.2d--1` | `QUALIMAP_BAMQC` | `modules/nf-core/qualimap/bamqc` |
 | `biocontainers/bamutil:1.0.15--h2e03b76_1` / `.../bamutil:1.0.15--h2e03b76_1` | `TRIMBAM` | `modules/nf-core/bamutil/trimbam` |
-| `biocontainers/ensembl-vep:111.0--pl5321h2a3209d_0` (default, `vep_cache_version = 111`) or `108.2--pl5321h4a94de4_0` / `102.0--pl526hecda079_0` depending on `params.vep_cache_version` | `ENSEMBLVEP_VEP` | `modules/nf-core/ensemblvep/vep` |
 
 ### Semi-custom BioContainers image
 
@@ -128,4 +127,3 @@ or rebuilt from a recipe:
 3. `docker.io/ferriolcalvet/sigprofilermatrixgenerator:1.3.5` — personal build; closest recipe is `sigprofiler_matrix`.
 4. `docker.io/ferriolcalvet/fgumi:v-retag` — no recipe found anywhere.
 5. `biocontainers/seaborn:0.12.2_cv1` — custom-variant BioContainers image; related to the `filtermuts` recipe but build not documented.
-

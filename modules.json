@@ -19,20 +19,6 @@
                             "modules"
                         ]
                     },
-                    "ensemblvep/download": {
-                        "branch": "master",
-                        "git_sha": "bea3ca998816a7f812b1bbbcb27c3a9ffbac0706",
-                        "installed_by": [
-                            "modules"
-                        ]
-                    },
-                    "ensemblvep/vep": {
-                        "branch": "master",
-                        "git_sha": "bea3ca998816a7f812b1bbbcb27c3a9ffbac0706",
-                        "installed_by": [
-                            "modules"
-                        ]
-                    },
                     "fastqc": {
                         "branch": "master",
                         "git_sha": "49b18b1639f4f7104187058866a8fab33332bdfe",

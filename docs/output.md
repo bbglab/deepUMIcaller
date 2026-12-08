@@ -17,8 +17,6 @@ This document describes the output produced by the pipeline.
 
 ```{console}
 {outdir}
-├── annotation                          # only if annotate_mutations=true
-│   └── <sample>.duplex.filtered.vep.vcf.gz
 ├── duplex_reads_bam
 │   ├── <sample>.sorted.bam
 │   └── <sample>.sorted.bam.csi
@@ -73,8 +71,6 @@ This document describes the output produced by the pipeline.
 
 Mutations VCF
 
-(optional) Variant annotation
-
 ### Key role
 
 - Provides a single-sample VCF with all the mutations detected in duplex reads.
@@ -85,12 +81,10 @@ Mutations VCF
   - **VAF_AM** — all-molecules VAF: ALT consensus reads (duplex + single-strand) / all consensus reads (recomputed from `samtools mpileup` over the all-molecules BAM).
   - **VAF_ND** — no-duplex VAF: ALT non-duplex reads / all non-duplex reads covering the position.
 - Each record also carries the mean position in read and the standard deviation of this value. These values can be used to identify potential issues with the calling of certain variants.
-- When `annotate_mutations=true`, an Ensembl VEP-annotated VCF is published under `annotation/`.
 
 ### Outputs
 
 - mutations_vcf
-- annotation (only when `annotate_mutations=true`)
 
 ## BAM files
 

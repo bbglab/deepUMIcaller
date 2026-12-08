@@ -105,7 +105,7 @@ workflow POSTPROCESS_MUTATIONS {
     PATCHDPALL(ch_pileup_vcfpatched1)
 
     // Warn if nanoseq filters are provided for non-human species
-    if (params.vep_species != "homo_sapiens" && (params.nanoseq_snp_file || params.nanoseq_noise_file)) {
+    if (params.species != "homo_sapiens" && (params.nanoseq_snp_file || params.nanoseq_noise_file)) {
         log.warn "Nanoseq filters unset for other species than homo sapiens"
     }
 
@@ -151,7 +151,7 @@ workflow POSTPROCESS_MUTATIONS {
         .set { ch_with_noamp_bed }
     
     // Apply nanoseq SNP filter (human-specific)
-    if (params.filter_regions && params.vep_species == "homo_sapiens" && params.nanoseq_snp_file) {
+    if (params.filter_regions && params.species == "homo_sapiens" && params.nanoseq_snp_file) {
         FILTERNANOSEQSNP(
             ch_with_noamp_bed
                 .combine(nanoseq_snp_filter)
@@ -165,7 +165,7 @@ workflow POSTPROCESS_MUTATIONS {
     }
 
     // Apply nanoseq noise filter (human-specific)
-    if (params.filter_regions && params.vep_species == "homo_sapiens" && params.nanoseq_noise_file) {
+    if (params.filter_regions && params.species == "homo_sapiens" && params.nanoseq_noise_file) {
         FILTERNANOSEQNOISE(
             ch_after_snp
                 .combine(nanoseq_noise_filter)

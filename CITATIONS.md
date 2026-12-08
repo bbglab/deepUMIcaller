@@ -26,10 +26,6 @@
 
   > Quinlan AR, Hall IM. BEDTools: a flexible suite of utilities for comparing genomic features. Bioinformatics. 2010 Mar 15;26(6):841-2. doi: 10.1093/bioinformatics/btq033. Epub 2010 Feb 8. PubMed PMID: 20167835; PubMed Central PMCID: PMC2832824.
 
-- [Ensembl VEP](https://pubmed.ncbi.nlm.nih.gov/27288722/)
-
-  > McLaren W, Gil L, Hunt SE, Riat HS, Ritchie GR, Thormann A, Flicek P, Cunningham F. The Ensembl Variant Effect Predictor. Genome Biol. 2016 Jun 6;17(1):122. doi: 10.1186/s13059-016-0974-4. PubMed PMID: 27288722; PubMed Central PMCID: PMC4893825.
-
 - [fastp](https://pubmed.ncbi.nlm.nih.gov/30423086/)
 
   > Chen S, Zhou Y, Chen Y, Gu J. fastp: an ultra-fast all-in-one FASTQ preprocessor. Bioinformatics. 2018 Sep 1;34(17):i884-i890. doi: 10.1093/bioinformatics/bty560. PubMed PMID: 30423086; PubMed Central PMCID: PMC6129281.
@@ -38,7 +34,7 @@
 
 - [FGUMI](https://github.com/fulcrumgenomics/fgumi)
 
-  > Fulcrum Genomics. fgumi: Fulcrum Genomics UMI Tools (Rust implementation of fgbio). Computer software. Vers. 0.7.0. https://github.com/fulcrumgenomics/fgumi. doi: 10.5281/zenodo.18702466
+  > Fulcrum Genomics. fgumi: Fulcrum Genomics UMI Tools (Rust implementation of fgbio). Computer software. Vers. 0.9.0. [GitHub fgumi](https://github.com/fulcrumgenomics/fgumi). doi: 10.5281/zenodo.18702466
 
 - [MultiQC](https://pubmed.ncbi.nlm.nih.gov/27312411/)
 
@@ -50,7 +46,7 @@
 
 - [Picard](https://github.com/broadinstitute/picard)
 
-  > Picard Toolkit. Broad Institute, GitHub Repository. https://github.com/broadinstitute/picard
+  > Picard Toolkit. Broad Institute, GitHub Repository. [broadinstitute/picard](https://github.com/broadinstitute/picard)
 
 - [Qualimap](https://doi.org/10.1093/bioinformatics/btv566)
 

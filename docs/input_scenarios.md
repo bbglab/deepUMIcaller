@@ -11,7 +11,7 @@ All input configurations use a CSV file with specific columns depending on the p
 ### For Standard Mapping (Starting from FASTQ files)
 
 | Column | Required | Description |
-|--------|----------|-------------|
+| -------- | ---------- | ------------- |
 | `sample` | Yes | Sample identifier (used for naming outputs) |
 | `fastq_1` | Yes | Path to forward read FASTQ file |
 | `fastq_2` | Yes | Path to reverse read FASTQ file |  
@@ -21,7 +21,7 @@ All input configurations use a CSV file with specific columns depending on the p
 ### For Intermediate Step Processing
 
 | Entry Point | Required Columns | File Types |  
-|-------------|-----------------|------------|  
+| ------------- | ----------------- | ------------ |  
 | `preprocessed_crams` | `sample`, `preprocessed_cram` | Aligned CRAM files with `rb`/`mb` tags for fgumi retag |  
 | `groupreadsbyumi` | `sample`, `bam` | Template-coordinate sorted aligned BAM files ready for fgumi UMI grouping |  
 | `unmapped_consensus` | `sample`, `bam` | BAM files with consensus reads that will be realigned |  
@@ -34,7 +34,7 @@ All input configurations use a CSV file with specific columns depending on the p
 You can restart the pipeline from intermediate steps using files produced internally by deepUMIcaller. The table below maps each entry point to the internal process that generates a compatible file, and whether that file is copied to the results folder. This is especially useful when you want to adjust parameters and rerun downstream stages without repeating the most compute‑intensive initial alignments and preprocessing.
 
 | Entry Point | Use deepUMIcaller internal output of | Published to results? |
-|-------------|--------------------------------------|------------------------|
+| ------------- | -------------------------------------- | ------------------------ |
 | `preprocessed_crams` | External aligned CRAM  with `rb`/`mb` tags | Input only |
 | `groupreadsbyumi` | `SORTBAMRAWTEMPCOORDINATE` (coordinate-sorted BAM before UMI grouping) | No (only in work/) |
 | `unmapped_consensus` | `CALLCONSENSUSREADS` (consensus BAM prior to alignment/realignment) | No (only in work/) |
@@ -440,7 +440,7 @@ nextflow run main.nf \
 ### Key Parameters
 
 | Parameter | Default | Effect |
-|-----------|---------|--------|
+| ----------- | --------- | -------- |
 | `step` | `"mapping"` | Pipeline entry point (mapping, preprocessed_crams, groupreadsbyumi, unmapped_consensus, filterconsensus, calling, allmoleculesfile) |
 | `split_by_chrom` | `false` | Enables chromosome-based parallelization |
 | `parent_dna` column | - | Enables biological replicate grouping |
@@ -448,7 +448,7 @@ nextflow run main.nf \
 ### Parameter Combinations
 
 | Step | FASTQs splitted at origin | Multiple libraries per sample | Chromosome Splitting | Use Case |
-|------|---------------------------|-------------------------------|----------------------|----------|
+| ------ | --------------------------- | ------------------------------- | ---------------------- | ---------- |
 | mapping | ❌ | ❌ | ❌ | Basic single-sample processing |
 | mapping | ✅ | ❌ | ❌ | 2 |
 | mapping | ❌ | ✅ | ❌ | 3 |

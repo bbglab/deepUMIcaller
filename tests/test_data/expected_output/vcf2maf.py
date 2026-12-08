@@ -259,8 +259,6 @@ def add_alternative_format_columns(dataframe):
 
     'Location', 'Allele'
     are added when merging the VEP annotation
-
-
     """
     for col in ['CHROM', 'POS', 'REF', 'ALT', 'Location', 'Allele']:
         c = dataframe[col]  # Trying to access a non-existent column

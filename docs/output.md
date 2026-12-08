@@ -24,12 +24,17 @@ This document describes the output produced by the pipeline.
 │   └── <sample>.sorted.bam.csi
 ├── metrics
 │   ├── duplex
-│   │   ├── fgbio_seqmetrics
-│   │   ├── fgbio_seqmetricsontarget
+│   │   ├── fgumi_seqmetrics
+│   │   ├── fgumi_seqmetricsontarget
 │   │   ├── familymetrics
-│   │   └── familymetricsontarget
-│   │       ├── <sample>.duplex.pdf
-│   │       └── metrics_summary.tsv
+│   │   ├── familymetricsontarget
+│   │   │   ├── <sample>.duplex.pdf
+│   │   │   └── metrics_summary.tsv
+│   │   ├── familymetricsofftarget
+│   │   ├── optimal_sequencing
+│   │   │   └── compiled_stats.optimal_sequencing.tsv
+│   │   ├── umicollisions
+│   │   └── groupreadsbyumi
 │   ├── coverage_n_depth
 │   │   ├── duplex
 │   │   │   ├── computedepth
@@ -115,14 +120,16 @@ Metrics to assess the quality of the duplex library prep.
 
 ### Outputs
 
-- fgbio_seqmetrics
-- fgbio_seqmetricsontarget
+- fgumi_seqmetrics
+- fgumi_seqmetricsontarget
 
 - discardedcoverageglobal
 - discardedcoveragetargeted
 
 - familymetrics
 - familymetricsontarget
+- familymetricsofftarget
+- optimal_sequencing
 - fastqc
 
 - multiqc
@@ -151,6 +158,36 @@ FAMILYMETRICS deepUMIcaller step 12b,d in the Supp. Note 1). While family size d
 with mode above 4 and from a library with duplicate rate above 75% are deemed good, we
 normally request more sequencing from libraries with mode below 10 (as the case shown in panel
 a).
+
+#### Off target family metrics plots
+
+`familymetricsofftarget` contains, for each sample, the family size distribution of the reads
+that fall outside the target regions (`<sample>.off_target.pdf`). The curves are computed by
+subtracting the on target family size distribution from the distribution of all molecules, so
+they show the fraction of off target reads as a function of the family size, split by whether
+the family forms a duplex consensus read (black) or not (red). The blue dashed line marks the
+mode of the duplex family sizes. `curves_summary.tsv` holds the same curves in tabular form for
+the whole cohort, with one row per sample, quality level (`allm` and `duplex`) and duplex state,
+using the same layout as the `curves_summary.tsv` files of the other family metrics folders.
+
+#### Optimal sequencing
+
+`optimal_sequencing` contains a single cohort table
+(`compiled_stats.optimal_sequencing.tsv`) whose main purpose is to tell you **how much extra
+sequencing each sample needs** to reach the desired number of duplicated copies per molecule. There will be samples where no more sequencing is required. For each sample it reports:
+
+- `raw_reads` and `current_GBs` — the sequencing already obtained.
+- `missing_raw_reads_for_optimal` and `missing_GBs_for_optimal` — the extra raw reads and GBs
+  still required. These are the key columns: they are zero when the sample is already
+  sequenced enough, and positive otherwise.
+- `total_GBs_for_optimal` — the total sequencing the sample would need.
+- `all_unique_molecules` — the number of unique molecules in the library.
+- `all_duplex_conversion_rate` — the duplex conversion rate at the optimal sequencing level.
+- `on_target_unique_molecules_perc` — the fraction of unique molecules that fall on target.
+- `amplification_bias_on_off` — the amplification bias between on and off target regions.
+
+Samples with a large `missing_GBs_for_optimal` are the ones that would benefit most from
+additional sequencing.
 
 ## Basic mutations QC
 

@@ -11,8 +11,11 @@ reports:
   "metrics/duplex/familymetrics/*.tsv":
     display: "In-house family metrics"
 
-  "metrics/duplex/fgbio_seqmetricsontarget/*.pdf":
-    display: "fgbio family metrics"
+  "metrics/duplex/familymetricsofftarget/*.tsv":
+    display: "In-house family metrics off target"
+
+  "metrics/duplex/optimal_sequencing/*.tsv":
+    display: "Optimal sequencing summary"
 
   "metrics/fastqc/*.html":
     display: "FastQC report"

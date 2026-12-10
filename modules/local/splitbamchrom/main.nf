@@ -15,7 +15,7 @@ process SPLITBAMCHROM {
     tuple val(meta), path("*.chr*.bam.bai")         , emit: chrom_bais
     tuple val(meta), path("*.unknown.bam")          , emit: unknown_bam
     tuple val(meta), path("*.unknown.bam.bai")      , emit: unknown_bai
-    tuple val(meta), path("*_filtering_stats.txt")  , emit: filtering_stats
+    tuple val(meta), path("*.idxstats.tsv")         , emit: filtering_stats
     path "versions.yml"                             , emit: versions
 
     script:
@@ -48,14 +48,6 @@ process SPLITBAMCHROM {
         [ -z "\$contig" ] && continue
         samtools view $args -@ $task.cpus -b ${bam} "\$contig" -o ${prefix}.\${name}.bam
         samtools index -@ $task.cpus ${prefix}.\${name}.bam
-
-        # Read counts: total from idxstats, unpaired/paired from the split BAM
-        chrom_total=\$(awk -v c="\$contig" '\$1 == c {print \$3 + \$4}' ${prefix}.idxstats.tsv)
-        unpaired=\$(samtools view -@ $task.cpus -c -f 1 -F 2 ${prefix}.\${name}.bam)
-        paired=\$(samtools view -@ $task.cpus -c ${prefix}.\${name}.bam)
-        percentage_unpaired=\$(awk -v unpaired="\$unpaired" -v paired="\$paired" 'BEGIN {total = unpaired + paired; if (total > 0) printf "%.2f", (unpaired / total) * 100; else print "0.00"}')
-        percentage_paired=\$(awk -v paired="\$paired" -v total="\$chrom_total" 'BEGIN {if (total > 0) printf "%.2f", (paired / total) * 100; else print "0.00"}')
-        echo "\$name \$chrom_total \$unpaired \$paired \$percentage_unpaired \$percentage_paired" >> ${prefix}_filtering_stats.txt
     done < ${prefix}.contigs.tsv
 
     # Create unknown.bam with all remaining reads (scaffolds, decoys, HLA, alt loci, ...)
@@ -63,27 +55,10 @@ process SPLITBAMCHROM {
     if [ -s ${prefix}.unknown_refs.txt ]; then
         samtools view $args -@ $task.cpus -b ${bam} \$(cat ${prefix}.unknown_refs.txt) -o ${prefix}.unknown.bam
         samtools index -@ $task.cpus ${prefix}.unknown.bam
-
-        unknown_total=\$(awk 'NR == FNR {keep[\$1]; next} (\$1 in keep) {sum += \$3 + \$4} END {print sum + 0}' ${prefix}.unknown_refs.txt ${prefix}.idxstats.tsv)
-        unpaired_unknown=\$(samtools view -@ $task.cpus -c -f 1 -F 2 ${prefix}.unknown.bam)
-        paired_unknown=\$(samtools view -@ $task.cpus -c ${prefix}.unknown.bam)
-        percentage_unpaired_unknown=\$(awk -v unpaired="\$unpaired_unknown" -v paired="\$paired_unknown" 'BEGIN {total = unpaired + paired; if (total > 0) printf "%.2f", (unpaired / total) * 100; else print "0.00"}')
-        percentage_paired_unknown=\$(awk -v paired="\$paired_unknown" -v total="\$unknown_total" 'BEGIN {if (total > 0) printf "%.2f", (paired / total) * 100; else print "0.00"}')
-
-        echo "unknown \$unknown_total \$unpaired_unknown \$paired_unknown \$percentage_unpaired_unknown \$percentage_paired_unknown" >> ${prefix}_filtering_stats.txt
     else
         touch ${prefix}.unknown.bam
         touch ${prefix}.unknown.bam.bai
-        echo "unknown 0 0 0 0.00 0.00" >> ${prefix}_filtering_stats.txt
     fi
-
-    #  Add total statistics
-    total_unpaired=\$(awk 'NR > 1 {sum += \$3} END {print sum + 0}' ${prefix}_filtering_stats.txt)
-    total_paired=\$(awk 'NR > 1 {sum += \$4} END {print sum + 0}' ${prefix}_filtering_stats.txt)
-    percentage_total_unpaired=\$(awk -v unpaired="\$total_unpaired" -v paired="\$total_paired" 'BEGIN {total = unpaired + paired; if (total > 0) printf "%.2f", (unpaired / total) * 100; else print "0.00"}')
-    percentage_total_paired=\$(awk -v paired="\$total_paired" -v total="\$total_reads" 'BEGIN {if (total > 0) printf "%.2f", (paired / total) * 100; else print "0.00"}')
-
-    echo "Total \$total_reads \$total_unpaired \$total_paired \$percentage_total_unpaired \$percentage_total_paired" >> ${prefix}_filtering_stats.txt
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
